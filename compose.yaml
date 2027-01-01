@@ -1,0 +1,81 @@
+x-image: &image
+  image: relay-support:local
+  build: .
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: relay
+      POSTGRES_USER: relay
+      POSTGRES_PASSWORD: local-demo-only
+    volumes:
+      - orders:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U relay -d relay"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server","--save","","--appendonly","no"]
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  ollama:
+    image: ollama/ollama:0.11.2
+    volumes:
+      - models:/root/.ollama
+  prepare:
+    image: ollama/ollama:0.11.2
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      PROVIDER: ${PROVIDER:-ollama}
+      MODEL: ${MODEL:-qwen2.5:1.5b}
+    depends_on: [ollama]
+    entrypoint: ["/bin/sh","-ec"]
+    command:
+      - |
+        if [ "$$PROVIDER" = "ollama" ]; then
+          for i in $$(seq 1 40); do ollama list >/dev/null 2>&1 && break; sleep 2; done
+          ollama pull "$$MODEL"
+        fi
+  api:
+    <<: *image
+    environment:
+      DATABASE_URL: postgresql://relay:local-demo-only@db:5432/relay
+      REDIS_URL: redis://redis:6379/0
+      OLLAMA_URL: http://ollama:11434
+      MODEL: ${MODEL:-}
+      PROVIDER: ${PROVIDER:-ollama}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      RIDER_TOKEN: ${RIDER_TOKEN:-demo-rider}
+      OTHER_TOKEN: ${OTHER_TOKEN:-demo-other}
+      REVIEWER_TOKEN: ${REVIEWER_TOKEN:-demo-reviewer}
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+      LANGFUSE_BASE_URL: ${LANGFUSE_BASE_URL:-}
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      prepare: {condition: service_completed_successfully}
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8000/ready',timeout=4)"]
+      interval: 5s
+      timeout: 6s
+      retries: 40
+  console:
+    image: relay-support:local
+    pull_policy: never
+    environment:
+      API_URL: http://api:8000
+    ports: ["127.0.0.1:8501:8501"]
+    command: ["streamlit","run","console.py","--server.address=0.0.0.0","--server.headless=true","--theme.base=light","--theme.primaryColor=#08745F"]
+    depends_on:
+      api: {condition: service_healthy}
+volumes:
+  orders:
+  models:

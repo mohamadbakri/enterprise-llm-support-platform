@@ -1,0 +1,9 @@
+*
+!Dockerfile
+!uv.lock
+!pyproject.toml
+!relay
+!relay/*.py
+!relay/*.json
+!console.py
+!integration.py
