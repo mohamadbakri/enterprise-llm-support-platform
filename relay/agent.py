@@ -146,7 +146,7 @@ class Agent:
             )
         }
 
-    async def run(self, owner, q: Question, version="v2"):
+    async def run(self, owner, q: Question, version="v1"):
         try:
             result = await self.flow.ainvoke({"owner": owner, "question": q, "version": version})
             return result["response"]
