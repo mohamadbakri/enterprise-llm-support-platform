@@ -1,0 +1,10 @@
+[
+  {"id":"RET-01","title":"Returns and refunds","text":"Unused accessories in original packaging may be returned within 30 days of delivery. A support reviewer must approve each return before a refund can be considered."},
+  {"id":"RET-02","title":"Damaged parcels","text":"Report shipping damage within 48 hours of delivery. Keep the packaging and attach photos of the box and item to the support ticket."},
+  {"id":"SHIP-01","title":"Delivery times","text":"Standard delivery takes 4 to 6 business days after dispatch. Express delivery takes 2 business days. Weekends do not count."},
+  {"id":"SHIP-02","title":"Change a shipping address","text":"An agent can change a delivery address only before dispatch. After dispatch, contact the carrier directly to request a redirect."},
+  {"id":"WAR-01","title":"Bike light warranty","text":"Bike lights have a 12-month warranty against manufacturing defects. Normal battery wear and accidental impact are excluded."},
+  {"id":"PAY-01","title":"Refund processing time","text":"After warehouse inspection and final approval, refunds take 5 to 8 business days to appear on the original payment method."},
+  {"id":"PICK-01","title":"Store pickup","text":"Bring the collection code and a photo ID. The counter holds click-and-collect orders for 7 calendar days after the ready email."},
+  {"id":"FIT-01","title":"Helmet size exchanges","text":"An unworn helmet with tags can be exchanged for another size within 14 days. Helmets involved in an impact cannot be exchanged."}
+]
