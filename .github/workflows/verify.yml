@@ -1,0 +1,85 @@
+name: Relay checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      RAGAS_DO_NOT_TRACK: "true"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      HF_HUB_DISABLE_XET: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.14.0"
+      - name: Install locked dependencies
+        run: uv sync --locked --extra checks
+      - name: Static checks and offline tests
+        run: |
+          uv run --no-sync ruff check .
+          uv run --no-sync ruff format --check .
+          uv run --no-sync pytest -q
+      - name: Score retrieval with Ragas
+        run: uv run --no-sync python benchmark.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: retrieval-report
+          path: run.json
+      - name: Build the CPU image and run storage integration
+        run: |
+          docker compose config --quiet
+          docker compose up -d --wait db redis
+          docker compose build api
+          docker compose run --rm --no-deps api python integration.py
+      - name: Exercise the API and console without model credentials
+        run: |
+          docker compose up -d --no-deps --wait api
+          docker compose up -d --no-deps console
+          curl -fsS http://127.0.0.1:8000/ready
+          curl -fsS --retry 15 --retry-all-errors --retry-delay 2 http://127.0.0.1:8501/_stcore/health
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/reviews)" = 401
+      - if: failure()
+        run: docker compose logs --tail 40
+      - if: always()
+        run: docker compose down
+      - name: Save tested image on explicit release run
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        run: docker save relay-support:local | gzip > relay.tar.gz
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        with:
+          name: tested-image
+          path: relay.tar.gz
+          retention-days: 1
+  publish:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: tested-image
+      - name: Publish tested image to GitHub Container Registry
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          docker load -i relay.tar.gz
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          tag="ghcr.io/${GITHUB_REPOSITORY,,}:$GITHUB_SHA"
+          docker tag relay-support:local "$tag"
+          docker push "$tag"
+          docker inspect "$tag" --format '{{index .RepoDigests 0}}' >> "$GITHUB_STEP_SUMMARY"
