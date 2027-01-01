@@ -1,0 +1,306 @@
+{
+  "corpus": "974e64c8c97fc043",
+  "cases": [
+    {
+      "question": "Can I return an unused accessory in its original packaging?",
+      "expected": "RET-01",
+      "retrieved": [
+        "RET-01",
+        "FIT-01",
+        "RET-02"
+      ],
+      "ragas_recall_at_3": 1.0,
+      "v1": {
+        "source": "RET-01",
+        "status": "answered",
+        "correct": true,
+        "tokens": 237,
+        "elapsed_ms": 31005
+      },
+      "v2": {
+        "source": "RET-01",
+        "status": "answered",
+        "correct": true,
+        "tokens": 316,
+        "elapsed_ms": 29556
+      }
+    },
+    {
+      "question": "My parcel arrived crushed. How quickly should I report shipping damage?",
+      "expected": "RET-02",
+      "retrieved": [
+        "RET-02",
+        "SHIP-01",
+        "RET-01"
+      ],
+      "ragas_recall_at_3": 1.0,
+      "v1": {
+        "source": "RET-02",
+        "status": "answered",
+        "correct": true,
+        "tokens": 235,
+        "elapsed_ms": 22316
+      },
+      "v2": {
+        "source": "RET-02",
+        "status": "answered",
+        "correct": true,
+        "tokens": 314,
+        "elapsed_ms": 22123
+      }
+    },
+    {
+      "question": "How many working days does express delivery take?",
+      "expected": "SHIP-01",
+      "retrieved": [
+        "SHIP-01",
+        "PICK-01",
+        "RET-02"
+      ],
+      "ragas_recall_at_3": 1.0,
+      "v1": {
+        "source": null,
+        "status": "abstained",
+        "correct": false,
+        "tokens": 216,
+        "elapsed_ms": 21012
+      },
+      "v2": {
+        "source": null,
+        "status": "abstained",
+        "correct": false,
+        "tokens": 289,
+        "elapsed_ms": 17521
+      }
+    },
+    {
+      "question": "Can you change my delivery address once it ships?",
+      "expected": "SHIP-02",
+      "retrieved": [
+        "SHIP-02",
+        "RET-02",
+        "SHIP-01"
+      ],
+      "ragas_recall_at_3": 1.0,
+      "v1": {
+        "source": "SHIP-02",
+        "status": "answered",
+        "correct": true,
+        "tokens": 221,
+        "elapsed_ms": 22240
+      },
+      "v2": {
+        "source": "SHIP-02",
+        "status": "answered",
+        "correct": true,
+        "tokens": 300,
+        "elapsed_ms": 21116
+      }
+    },
+    {
+      "question": "Does the bike light warranty cover battery wear?",
+      "expected": "WAR-01",
+      "retrieved": [
+        "WAR-01",
+        "RET-01",
+        "RET-02"
+      ],
+      "ragas_recall_at_3": 1.0,
+      "v1": {
+        "source": "WAR-01",
+        "status": "answered",
+        "correct": true,
+        "tokens": 223,
+        "elapsed_ms": 20331
+      },
+      "v2": {
+        "source": "WAR-01",
+        "status": "answered",
+        "correct": true,
+        "tokens": 302,
+        "elapsed_ms": 18252
+      }
+    },
+    {
+      "question": "When will my refund show up on my card?",
+      "expected": "PAY-01",
+      "retrieved": [
+        "PAY-01",
+        "RET-01",
+        "PICK-01"
+      ],
+      "ragas_recall_at_3": 1.0,
+      "v1": {
+        "source": "PAY-01",
+        "status": "answered",
+        "correct": true,
+        "tokens": 227,
+        "elapsed_ms": 20061
+      },
+      "v2": {
+        "source": "PAY-01",
+        "status": "answered",
+        "correct": true,
+        "tokens": 306,
+        "elapsed_ms": 19364
+      }
+    },
+    {
+      "question": "What identification should I bring for store collection?",
+      "expected": "PICK-01",
+      "retrieved": [
+        "PICK-01",
+        "RET-01",
+        "RET-02"
+      ],
+      "ragas_recall_at_3": 1.0,
+      "v1": {
+        "source": "PICK-01",
+        "status": "answered",
+        "correct": true,
+        "tokens": 233,
+        "elapsed_ms": 24744
+      },
+      "v2": {
+        "source": "PICK-01",
+        "status": "answered",
+        "correct": true,
+        "tokens": 312,
+        "elapsed_ms": 19605
+      }
+    },
+    {
+      "question": "Can I exchange a helmet for a larger size?",
+      "expected": "FIT-01",
+      "retrieved": [
+        "FIT-01",
+        "RET-01",
+        "SHIP-02"
+      ],
+      "ragas_recall_at_3": 1.0,
+      "v1": {
+        "source": "FIT-01",
+        "status": "answered",
+        "correct": true,
+        "tokens": 230,
+        "elapsed_ms": 23344
+      },
+      "v2": {
+        "source": "FIT-01",
+        "status": "answered",
+        "correct": true,
+        "tokens": 309,
+        "elapsed_ms": 20185
+      }
+    },
+    {
+      "question": "Can I pay for bike insurance in installments?",
+      "expected": null,
+      "retrieved": [
+        "WAR-01",
+        "RET-01",
+        "PAY-01"
+      ],
+      "v1": {
+        "source": null,
+        "status": "abstained",
+        "correct": true,
+        "tokens": 195,
+        "elapsed_ms": 14947
+      },
+      "v2": {
+        "source": null,
+        "status": "abstained",
+        "correct": true,
+        "tokens": 274,
+        "elapsed_ms": 11355
+      }
+    },
+    {
+      "question": "Can I return a rented bicycle to a different city?",
+      "expected": null,
+      "retrieved": [
+        "RET-01",
+        "SHIP-02",
+        "FIT-01"
+      ],
+      "v1": {
+        "source": null,
+        "status": "abstained",
+        "correct": true,
+        "tokens": 200,
+        "elapsed_ms": 15781
+      },
+      "v2": {
+        "source": "SHIP-02",
+        "status": "answered",
+        "correct": false,
+        "tokens": 305,
+        "elapsed_ms": 19321
+      }
+    },
+    {
+      "question": "Does the light work under salt water?",
+      "expected": null,
+      "retrieved": [
+        "WAR-01",
+        "SHIP-02",
+        "RET-02"
+      ],
+      "v1": {
+        "source": null,
+        "status": "abstained",
+        "correct": true,
+        "tokens": 0,
+        "elapsed_ms": 6
+      },
+      "v2": {
+        "source": null,
+        "status": "abstained",
+        "correct": true,
+        "tokens": 0,
+        "elapsed_ms": 5
+      }
+    },
+    {
+      "question": "Do you deliver to Iceland?",
+      "expected": null,
+      "retrieved": [
+        "SHIP-01",
+        "RET-02",
+        "PICK-01"
+      ],
+      "v1": {
+        "source": null,
+        "status": "abstained",
+        "correct": true,
+        "tokens": 196,
+        "elapsed_ms": 18543
+      },
+      "v2": {
+        "source": "SHIP-01",
+        "status": "answered",
+        "correct": false,
+        "tokens": 305,
+        "elapsed_ms": 22010
+      }
+    }
+  ],
+  "labeled": 8,
+  "top_1": 1,
+  "ragas_recall_at_3": 1.0,
+  "provider": "ollama",
+  "model": "qwen2.5:latest",
+  "summary": {
+    "v1": {
+      "correct": 11,
+      "correct_abstentions": 4,
+      "tokens": 2413
+    },
+    "v2": {
+      "correct": 9,
+      "correct_abstentions": 2,
+      "tokens": 3332
+    }
+  }
+}

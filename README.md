@@ -8,6 +8,17 @@ This is a local, AI-assisted portfolio project for a fictional bicycle shop. All
 
 [Lab guide](GUIDE.md) · [Prompt versions](relay/prompts.json) · [Evaluation](benchmark.py) · [API tests](test_relay.py)
 
+## Measured behavior
+
+[View the 12 questions and all 24 outcomes](results.json). This local Ollama experiment used Qwen 2.5 (model digest prefix `845dbda0ea48`), temperature zero, a fixed seed, the same MiniLM index and an empty history for each turn. The larger Qwen model differs from the lightweight Compose default. Eight questions have one reference policy each. Four should be declined.
+
+| Prompt | Correct policy | Correct abstentions | Overall | Reported tokens |
+|---|---:|---:|---:|---:|
+| v1 · concise, selected default | 7/8 | 4/4 | 11/12 | 2,413 |
+| v2 · longer with example | 7/8 | 2/4 | 9/12 | 3,332 |
+
+Both prompts declined the express delivery question despite the correct policy ranking first. The longer prompt also quoted a shipping policy when asked about delivery to Iceland. The quotation was genuine, but the policy only described delivery times. Choosing v1 avoided two unsupported answers and used 919 fewer tokens on these cases. The same small set informed prompt selection, so fresh questions are needed before generalizing. The results file records the final guarded outcome, not raw model predictions.
+
 ## Run the full stack
 
 Install Docker with Compose v2. From this directory run
